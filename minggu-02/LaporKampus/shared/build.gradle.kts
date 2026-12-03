@@ -69,3 +69,11 @@ kotlin {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
+
+tasks.register<JavaExec>("runBagian2") {
+    group = "application"
+    mainClass.set("id.ac.itera.laporkampus.Bagian2Kt")
+    val compilation = (kotlin.targets.getByName("jvm") as org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget)
+        .compilations.getByName("main")
+    classpath(compilation.output.allOutputs, compilation.runtimeDependencyFiles)
+}
