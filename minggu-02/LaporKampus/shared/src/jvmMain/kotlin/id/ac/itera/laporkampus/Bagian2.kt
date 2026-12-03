@@ -16,6 +16,11 @@ fun main() = runBlocking {
         ambilLaporan(7)
         ambilRiwayat(7)
     }
+    val satuBaris = measureTimeMillis {
+        val laporan = async { ambilLaporan(7) }.await()
+        val riwayat = async { ambilRiwayat(7) }.await()
+    }
     println("Bersamaan: $bersamaan ms")
     println("Berurutan: $berurutan ms")
+    println("async{}.await() satu baris: $satuBaris ms")
 }
