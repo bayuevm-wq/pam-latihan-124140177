@@ -25,4 +25,3 @@ fun main() = runBlocking {
         .map { it.label() }
         .filter { it !is StatusLaporan.Baru }
         .collect { println("Notifikasi: $it") }
-}
