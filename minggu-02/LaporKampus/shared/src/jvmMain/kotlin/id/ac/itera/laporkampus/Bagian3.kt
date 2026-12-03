@@ -4,6 +4,9 @@ import id.ac.itera.laporkampus.data.pantauStatus
 import id.ac.itera.laporkampus.model.label
 import kotlinx.coroutines.runBlocking
 import kotlin.system.measureTimeMillis
+import id.ac.itera.laporkampus.model.StatusLaporan
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 
 fun main() = runBlocking {
     val mulai = System.currentTimeMillis()
@@ -17,4 +20,9 @@ fun main() = runBlocking {
         aliran.collect { println("${jam()} collect-2: ${it.label()}") }
     }
     println("collect-1 = $t1 ms, collect-2 = $t2 ms, total = ${t1 + t2} ms")
+
+    pantauStatus(7)
+        .map { it.label() }
+        .filter { it !is StatusLaporan.Baru }
+        .collect { println("Notifikasi: $it") }
 }
